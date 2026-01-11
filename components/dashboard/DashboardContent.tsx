@@ -174,7 +174,7 @@ export function DashboardContent() {
           
           <Card className="bg-plum-dark text-white overflow-hidden">
             <CardContent className="p-0">
-              <div className="grid md:grid-cols-[120px_1fr] gap-0">
+              <div className="grid md:grid-cols-[180px_1fr] gap-0">
                 {/* Podcast Thumbnail */}
                 <div className="relative aspect-square md:aspect-auto">
                   <img 
@@ -185,19 +185,19 @@ export function DashboardContent() {
                 </div>
                 
                 {/* Podcast Info */}
-                <div className="p-4 flex items-center justify-between">
+                <div className="p-6 flex items-center justify-between">
                   <div>
-                    <h3 className="text-lg font-bold mb-1">
+                    <h3 className="text-xl font-bold mb-2">
                       {podcastNames[latestEpisode[0].series]}
                     </h3>
-                    <p className="text-gray-300 mb-1 text-sm line-clamp-1">{latestEpisode[0].title}</p>
-                    <div className="text-xs text-gray-400">
+                    <p className="text-gray-300 mb-2 text-base line-clamp-2">{latestEpisode[0].title}</p>
+                    <div className="text-sm text-gray-400">
                       {latestEpisode[0].audio?.duration ? `${Math.round(latestEpisode[0].audio.duration / 60)} min` : ""} • Episode {latestEpisode[0].episodeNumber}
                     </div>
                   </div>
-                  <Button variant="secondary" size="sm" asChild className="ml-4">
+                  <Button variant="secondary" asChild className="ml-6">
                     <Link href={`/podcasts/${latestEpisode[0].series}/${latestEpisode[0]._id}`}>
-                      <Play className="h-3 w-3 mr-1" />
+                      <Play className="h-4 w-4 mr-2" />
                       Listen
                     </Link>
                   </Button>
