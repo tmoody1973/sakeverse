@@ -13,7 +13,7 @@ Sakécosm is an AI-powered sake discovery platform featuring Kiki (利き酒 - "
 ### Voice & Chat
 - **Voice-First Sommelier (Kiki)**: Real-time voice conversations using OpenAI Realtime API with WebRTC and function tools
 - **Dynamic UI Generation**: Thesys C1 creates React components (sake cards, temperature guides) during conversations
-- **Multi-Layer RAG System**: Vector search (104 Tippsy products), wine-to-sake knowledge (13 chunks), food pairing (9 chunks), Gemini PDF search (5 books), Perplexity live web
+- **Multi-Layer RAG System**: Vector search (104 Tippsy products), wine-to-sake knowledge (228-line scientific guide), food pairing (9 chunks), Gemini File Search (5 PDFs + 2 markdown files), Perplexity live web
 - **Voice Disconnect**: Clean audio stop when ending voice sessions (stops all active AudioBufferSourceNodes)
 - **Rate Limiting**: 20 voice requests/hour, 50 text messages/hour per user for cost control
 - **Kiki Avatar**: Branded character with online status indicator on dashboard
@@ -31,6 +31,7 @@ Sakécosm is an AI-powered sake discovery platform featuring Kiki (利き酒 - "
 - **This American Life Style**: Two-host format with TOJI (master brewer guide) and KOJI (curious catalyst)
 - **3-5 Minute Episodes**: ~450-750 words, optimized for quick listening
 - **Full Pipeline**: Research (Gemini RAG + Perplexity) → Script → Audio (Gemini TTS) → WAV storage
+- **Context-Aware RAG**: The Bridge episodes use wine-to-sake guide, other shows use brewery histories
 - **Admin Workflow**: Generate script, then generate audio (two-step process), preview, publish
 - **Cancel Generation**: Ability to cancel in-progress podcast generation
 - **Episode Player**: react-h5-audio-player with progress tracking, Tippsy product recommendations, formatted transcripts with speaker colors

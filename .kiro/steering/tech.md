@@ -6,7 +6,7 @@
 **Authentication**: Clerk (sign-in/sign-up with RetroUI styling, onboarding flow)
 **Voice Agent**: OpenAI Realtime API (WebRTC) with function tools
 **Dynamic UI**: Thesys C1 with Claude Sonnet 4 (`c1/anthropic/claude-sonnet-4/v-20251130`)
-**RAG System**: OpenAI Embeddings (vector search), Gemini File Search (PDFs), Perplexity API (live web)
+**RAG System**: OpenAI Embeddings (vector search), Gemini File Search (PDFs + markdown), Perplexity API (live web)
 **Maps**: Mapbox GL JS with react-map-gl
 **Podcast TTS**: Gemini 2.5 Flash TTS with WAV output (switched from MP3 due to lamejs Node.js 22 issues)
 **Audio Player**: react-h5-audio-player for reliable playback with progress tracking
@@ -70,6 +70,7 @@ User Interface
 - **4000 char chunking**: TTS requests chunked at newlines to preserve dialogue structure
 - **Cancel support**: Episodes can be cancelled mid-generation via status check before each TTS chunk
 - **Pipeline**: Topic → Research (RAG + Perplexity) → Script → TTS segments → WAV combine
+- **Context-aware RAG**: The Bridge episodes auto-use wine-to-sake guide (focusArea: "wine_matching"), other shows use brewery histories (focusArea: "brewery_history")
 
 ### Interactive Map
 - Mapbox GL with GeoJSON prefecture polygons
@@ -102,6 +103,14 @@ User Interface
 - **Circular stat badges**: Stats displayed in white circles with RetroUI borders and shadows
 
 ## Key Technical Learnings
+
+### Gemini RAG Multi-File Architecture
+- **Multiple knowledge sources**: Brewery histories + wine-to-sake guide uploaded to Gemini File API
+- **Focus area routing**: `wine_matching`, `brewery_history`, `general` parameters route to appropriate files
+- **Context-aware queries**: The Bridge podcast auto-detects wine focus, other series use brewery focus
+- **System instructions**: Focus-specific prompts guide AI behavior for relevant responses
+- **Comma-separated URIs**: `GEMINI_FILE_URIS` env var supports multiple files easily
+- **Scientific wine matching**: 228-line guide with molecular correlations, varietal mappings, brand recommendations
 
 ### Menu Scanner (Planned)
 - **Gemini Vision API**: Multimodal image analysis for OCR

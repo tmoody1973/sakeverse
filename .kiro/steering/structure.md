@@ -96,8 +96,11 @@ sakecosm/
 │   ├── seo/                      # SEO components
 │   │   └── StructuredData.tsx    # JSON-LD schemas
 │   └── RateLimitDisplay.tsx      # Rate limit UI component
+├── research/
+│   └── wine_to_sake_guide.md     # 228-line scientific wine-to-sake guide
 ├── docs/
-│   └── rate-limiting.md          # Rate limiting documentation
+│   ├── rate-limiting.md          # Rate limiting documentation
+│   └── gemini-rag-wine-guide.md  # Wine-to-sake RAG integration guide
 └── .kiro/
     ├── steering/                 # product.md, tech.md, structure.md
     ├── prompts/                  # Custom dev prompts (seo-optimize.md)
@@ -107,11 +110,9 @@ sakecosm/
 
 ## Key Files
 - `convex/schema.ts`: All database tables
-- `convex/podcastTTS.ts`: Multi-host TTS with TOJI/KOJI voices, WAV output
-- `convex/podcastGeneration.ts`: This American Life style scripts (3-5 min)
-- `convex/podcastEpisodes.ts`: Episode CRUD with cancel support
-- `convex/learn/generation.ts`: Perplexity course generation with AI cover images
-- `convex/discover.ts`: Product search with multi-field filtering
+- `convex/geminiRAG.ts`: Gemini File API with focus areas (wine_matching, brewery_history, general)
+- `convex/podcastRAG.ts`: Multi-file RAG with context-aware queries
+- `convex/podcastGeneration.ts`: Auto-detects focus area (The Bridge = wine_matching)
 - `convex/rateLimit.ts`: Cost control rate limiting system
 - `app/sitemap.ts`: Dynamic sitemap generation
 - `components/seo/StructuredData.tsx`: JSON-LD schemas for rich snippets
@@ -126,9 +127,11 @@ sakecosm/
 - `app/HomeContent.tsx`: Dashboard with Silkscreen pixel font stats, Kiki avatar
 - `app/layout.tsx`: Root layout with all font imports (Inter, Space Grotesk, Noto Sans JP, Silkscreen)
 - `docs/rate-limiting.md`: Complete rate limiting documentation
+- `docs/gemini-rag-wine-guide.md`: Wine-to-sake RAG integration guide
+- `research/wine_to_sake_guide.md`: 228-line scientific wine-to-sake guide
 
 ## Configuration
 - `next.config.js`: `serverExternalPackages: ['convex']`
 - `tailwind.config.js`: RetroUI + cherry blossom theme, Silkscreen pixel font
 - `.npmrc`: `legacy-peer-deps=true`
-- Convex env: OPENAI_API_KEY, GEMINI_API_KEY, PERPLEXITY_API_KEY, GEMINI_FILE_URI
+- Convex env: OPENAI_API_KEY, GEMINI_API_KEY, PERPLEXITY_API_KEY, GEMINI_FILE_URIS (comma-separated)

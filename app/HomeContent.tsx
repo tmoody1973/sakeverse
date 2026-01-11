@@ -66,23 +66,6 @@ function Dashboard({ userId }: { userId?: string }) {
     userId ? { clerkId: userId } : "skip"
   )
   
-  const latestEpisode = useQuery(api.podcastEpisodes.listPublished, { limit: 1 })
-  
-  // Get podcast show image mapping
-  const podcastImages: Record<string, string> = {
-    sake_stories: "/sake-stories.jpg",
-    pairing_lab: "/pairing-lab.jpg",
-    the_bridge: "/the-bridge.jpg",
-    brewing_secrets: "/brewing-secrets.jpg",
-  }
-  
-  const podcastNames: Record<string, string> = {
-    sake_stories: "Sake Stories",
-    pairing_lab: "Pairing Lab",
-    the_bridge: "The Bridge",
-    brewing_secrets: "Brewing Secrets",
-  }
-  
   // Get first wine preference for the tip (case-insensitive matching)
   const winePrefs = preferences?.winePreferences || []
   const wineMapKeys = Object.keys(wineToSakeMap)
@@ -321,44 +304,6 @@ function Dashboard({ userId }: { userId?: string }) {
           </Card>
         </div>
       </div>
-
-      {/* Featured Podcast */}
-      {latestEpisode && latestEpisode[0] && (
-        <Card className="bg-plum-dark text-white overflow-hidden">
-          <CardContent className="p-0">
-            <div className="grid md:grid-cols-[200px_1fr] gap-0">
-              {/* Podcast Thumbnail */}
-              <div className="relative aspect-square md:aspect-auto">
-                <img 
-                  src={podcastImages[latestEpisode[0].series] || "/sake-stories.jpg"}
-                  alt={podcastNames[latestEpisode[0].series]}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              
-              {/* Podcast Info */}
-              <div className="p-6 flex items-center justify-between">
-                <div>
-                  <Badge variant="secondary" className="mb-2">Latest Episode</Badge>
-                  <h3 className="text-xl font-bold mb-1">
-                    {podcastNames[latestEpisode[0].series]}
-                  </h3>
-                  <p className="text-gray-300 mb-2">{latestEpisode[0].title}</p>
-                  <div className="text-sm text-gray-400">
-                    {latestEpisode[0].audio?.duration ? `${Math.round(latestEpisode[0].audio.duration / 60)} min` : ""} • Episode {latestEpisode[0].episodeNumber}
-                  </div>
-                </div>
-                <Button variant="secondary" asChild className="ml-4">
-                  <Link href={`/podcasts/${latestEpisode[0].series}/${latestEpisode[0]._id}`}>
-                    <Play className="h-4 w-4 mr-2" />
-                    Listen
-                  </Link>
-                </Button>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      )}
 
       {/* Kiki CTA */}
       <Card className="bg-gradient-to-br from-sake-mist to-sakura-light border-3 border-ink shadow-retro-lg hover:shadow-retro-pink hover:-translate-y-1 transition-all">

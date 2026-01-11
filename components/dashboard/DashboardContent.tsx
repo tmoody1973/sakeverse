@@ -3,8 +3,11 @@
 import { useQuery, useAction } from "convex/react"
 import { api } from "@/convex/_generated/api"
 import { useEffect, useState } from "react"
-import { ExternalLink, Newspaper, Sparkles, ArrowRight } from "lucide-react"
+import { ExternalLink, Newspaper, Sparkles, ArrowRight, Play } from "lucide-react"
 import Link from "next/link"
+import { Card, CardContent } from "@/components/ui/Card"
+import { Button } from "@/components/ui/Button"
+import { Badge } from "@/components/ui/Badge"
 
 type NewsHeadline = {
   title: string
@@ -27,7 +30,23 @@ export function DashboardContent() {
   const [newsLoading, setNewsLoading] = useState(true)
   
   const featuredSake = useQuery(api.sake.getFeaturedTippsyProducts)
+  const latestEpisode = useQuery(api.podcastEpisodes.listPublished, { limit: 1 })
   const fetchNews = useAction(api.dashboard.fetchSakeNews)
+
+  // Get podcast show image mapping
+  const podcastImages: Record<string, string> = {
+    sake_stories: "/sake-stories.jpg",
+    pairing_lab: "/pairing-lab.jpg",
+    the_bridge: "/the-bridge.jpg",
+    brewing_secrets: "/brewing-secrets.jpg",
+  }
+  
+  const podcastNames: Record<string, string> = {
+    sake_stories: "Sake Stories",
+    pairing_lab: "Pairing Lab",
+    the_bridge: "The Bridge",
+    brewing_secrets: "Brewing Secrets",
+  }
 
   useEffect(() => {
     fetchNews().then((result) => {
@@ -136,6 +155,58 @@ export function DashboardContent() {
           ))}
         </div>
       </div>
+
+      {/* Latest Episode */}
+      {latestEpisode && latestEpisode[0] && (
+        <div>
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center gap-2">
+              <Play className="w-4 h-4 text-plum-dark" />
+              <span className="font-semibold text-ink">Latest Episode</span>
+            </div>
+            <Link 
+              href="/podcasts" 
+              className="flex items-center gap-1 text-xs text-plum-dark hover:underline font-medium"
+            >
+              All Shows <ArrowRight className="w-3 h-3" />
+            </Link>
+          </div>
+          
+          <Card className="bg-plum-dark text-white overflow-hidden">
+            <CardContent className="p-0">
+              <div className="grid md:grid-cols-[120px_1fr] gap-0">
+                {/* Podcast Thumbnail */}
+                <div className="relative aspect-square md:aspect-auto">
+                  <img 
+                    src={podcastImages[latestEpisode[0].series] || "/sake-stories.jpg"}
+                    alt={podcastNames[latestEpisode[0].series]}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                
+                {/* Podcast Info */}
+                <div className="p-4 flex items-center justify-between">
+                  <div>
+                    <h3 className="text-lg font-bold mb-1">
+                      {podcastNames[latestEpisode[0].series]}
+                    </h3>
+                    <p className="text-gray-300 mb-1 text-sm line-clamp-1">{latestEpisode[0].title}</p>
+                    <div className="text-xs text-gray-400">
+                      {latestEpisode[0].audio?.duration ? `${Math.round(latestEpisode[0].audio.duration / 60)} min` : ""} • Episode {latestEpisode[0].episodeNumber}
+                    </div>
+                  </div>
+                  <Button variant="secondary" size="sm" asChild className="ml-4">
+                    <Link href={`/podcasts/${latestEpisode[0].series}/${latestEpisode[0]._id}`}>
+                      <Play className="h-3 w-3 mr-1" />
+                      Listen
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
     </div>
   )
 }
