@@ -189,10 +189,22 @@ Return JSON array:
     "correctAnswers": ["b"],
     "explanation": "Explanation of correct answer...",
     "points": 10
+  },
+  {
+    "order": 2,
+    "type": "true_false",
+    "question": "True/false question text?",
+    "options": [
+      { "id": "true", "text": "True" },
+      { "id": "false", "text": "False" }
+    ],
+    "correctAnswers": ["true"],
+    "explanation": "Explanation of correct answer...",
+    "points": 10
   }
 ]
 
-Mix multiple_choice and true_false types. Test understanding, not memorization.`
+Mix multiple_choice and true_false types. For true_false questions, ALWAYS include options with "True" and "False". Test understanding, not memorization.`
 
     const text = await callPerplexity(apiKey, prompt)
     const jsonMatch = text.match(/\[[\s\S]*\]/)

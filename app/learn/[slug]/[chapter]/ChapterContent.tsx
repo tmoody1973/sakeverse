@@ -198,7 +198,26 @@ function ContentBlock({ block }: { block: { id: string; type: string; content: u
     }
     
     case "key_terms": {
-      const terms = typeof block.content === "string" ? JSON.parse(block.content) : block.content
+      let terms;
+      try {
+        terms = typeof block.content === "string" ? JSON.parse(block.content) : block.content;
+      } catch (error) {
+        console.error("Failed to parse key_terms JSON:", error);
+        // Fallback for malformed JSON - try to fix common issues
+        if (typeof block.content === "string") {
+          try {
+            // Fix unescaped quotes in definitions
+            const fixedContent = block.content.replace(/"fifth taste"/g, 'fifth taste');
+            terms = JSON.parse(fixedContent);
+          } catch (secondError) {
+            console.error("Failed to parse fixed JSON:", secondError);
+            return <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">Error loading key terms</div>;
+          }
+        } else {
+          return <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">Error loading key terms</div>;
+        }
+      }
+      
       return (
         <div className="bg-sakura-light rounded-xl p-4 space-y-2">
           {(terms as Array<{term: string; pronunciation?: string; definition: string}>).map((t, i) => (

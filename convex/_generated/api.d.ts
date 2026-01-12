@@ -13,6 +13,7 @@ import type * as clearData from "../clearData.js";
 import type * as dashboard from "../dashboard.js";
 import type * as discover from "../discover.js";
 import type * as embeddings from "../embeddings.js";
+import type * as fixContent from "../fixContent.js";
 import type * as foodPairing from "../foodPairing.js";
 import type * as gamification from "../gamification.js";
 import type * as geminiRAG from "../geminiRAG.js";
@@ -52,6 +53,7 @@ declare const fullApi: ApiFromModules<{
   dashboard: typeof dashboard;
   discover: typeof discover;
   embeddings: typeof embeddings;
+  fixContent: typeof fixContent;
   foodPairing: typeof foodPairing;
   gamification: typeof gamification;
   geminiRAG: typeof geminiRAG;
