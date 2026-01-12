@@ -7,6 +7,7 @@ import { useParams } from "next/navigation"
 import Link from "next/link"
 import { useEffect, useState } from "react"
 import { Id } from "@/convex/_generated/dataModel"
+import ReactMarkdown from "react-markdown"
 
 export default function ChapterContent() {
   const { slug, chapter } = useParams()
@@ -178,7 +179,11 @@ export default function ChapterContent() {
 function ContentBlock({ block }: { block: { id: string; type: string; content: unknown } }) {
   switch (block.type) {
     case "text":
-      return <p className="text-gray-700 leading-relaxed whitespace-pre-line">{block.content as string}</p>
+      return (
+        <div className="text-gray-700 leading-relaxed prose prose-gray max-w-none">
+          <ReactMarkdown>{block.content as string}</ReactMarkdown>
+        </div>
+      )
     
     case "heading":
       return <h2 className="text-2xl font-bold text-ink mt-8">{block.content as string}</h2>
